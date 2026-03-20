@@ -697,7 +697,7 @@ hostBtn.addEventListener('click', () => {
   joinBtn.classList.remove('selected');
   connectionMode = 'host';
   packetraftConnectBtn.disabled = false;
-  validationText.textContent = 'حالت میزبان انتخاب شد (به‌زودی فعال می‌شه).';
+  validationText.textContent = 'حالت میزبان انتخاب شد';
   validationText.className = 'status-badge neutral';
 });
 
@@ -706,7 +706,7 @@ joinBtn.addEventListener('click', () => {
   hostBtn.classList.remove('selected');
   connectionMode = 'join';
   packetraftConnectBtn.disabled = false;
-  validationText.textContent = 'حالت جوین انتخاب شد (به‌زودی فعال می‌شه).';
+  validationText.textContent = 'حالت جوین انتخاب شد';
   validationText.className = 'status-badge neutral';
 });
 
