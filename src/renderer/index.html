@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EasySteamEmulator</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero card surface-elevated">
+        <div class="hero-main">
+          <p class="hero-kicker">ایزی استیم امولاتور</p>
+          <h1>ساده ترین ابزار شبیه ساز استیم فقط با چند کلیک!</h1>
+          <p>اینجا می‌تونی گیم مورد نظرت رو انتخاب کنی، مرحله‌به‌مرحله پیش بری و با بقیه دوستات بازی کنی حتی با اینترنت ملی!</p>
+        </div>
+        <div class="hero-actions">
+          <div class="hero-buttons">
+            <button id="guide-btn" class="guide-btn" type="button">راهنما</button>
+            <button id="support-btn" class="support-btn" type="button">حمایت مالی</button>
+          </div>
+          <p class="hero-tip">نکته مهم: بعضی بازیارو نمیشه با این روش پچ کرد. پیشنهاد میشه واسه اونا به سایت بازیتوری مراجعه کنید.</p>
+        </div>
+      </header>
+
+      <section class="grid-two">
+        <section id="section-step-1" class="card controls surface-primary">
+          <div class="section-head">
+            <h2>۱) اجرای فرایند پچ</h2>
+            <span class="meta-pill">مرحله اصلی</span>
+          </div>
+          <div class="row action-row">
+            <button id="pick-folder-btn" class="btn">انتخاب پوشه بازی</button>
+            <button id="start-btn" class="btn btn-primary" disabled>شروع پچ</button>
+          </div>
+          <div class="path-box" title="مسیر انتخاب‌شده">
+            <span class="path-label">پوشه‌ای که انتخاب کردی</span>
+            <p id="selected-folder" class="path-value">پوشه‌ای انتخاب نشده است.</p>
+          </div>
+          <p id="validation-text" class="status-badge neutral validation-badge">در انتظار بررسی پوشه بازی</p>
+          <ul class="steps" id="workflow-steps">
+            <li class="step-row">
+              <span class="step-icon" aria-hidden="true">1</span>
+              <span class="step-title">ساخت فایل اینترفیس</span>
+              <span id="step-1" class="status-badge neutral">در انتظار</span>
+            </li>
+            <li class="step-row">
+              <span class="step-icon" aria-hidden="true">2</span>
+              <span class="step-title">جایگزینی DLL</span>
+              <span id="step-2" class="status-badge neutral">در انتظار</span>
+            </li>
+            <li class="step-row">
+              <span class="step-icon" aria-hidden="true">3</span>
+              <span class="step-title">اجرای اولیه + OnlineFix</span>
+              <span id="step-3" class="status-badge neutral">در انتظار</span>
+            </li>
+            <li class="step-row">
+              <span class="step-icon" aria-hidden="true">4</span>
+              <span class="step-title">کپی تنظیمات (در صورت نیاز)</span>
+              <span id="step-4" class="status-badge neutral">در انتظار</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card side-stack surface-primary">
+          <div class="sub-card surface-secondary">
+            <div class="section-head">
+              <h2>بازی‌های اخیر</h2>
+              <span class="meta-pill">انتخاب سریع</span>
+            </div>
+            <p class="muted">روی هر بازی کلیک کن تا مستقیم اجرا بشه.</p>
+            <div id="recent-games" class="recent-list"></div>
+          </div>
+
+          <div class="sub-card surface-secondary">
+            <div class="section-head">
+              <h2>وضعیت محیط</h2>
+              <span class="meta-pill">بررسی سیستم</span>
+            </div>
+            <p class="muted" id="gse-path"></p>
+            <p id="gse-state" class="status-badge neutral">در حال بارگذاری...</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="grid-two profile-connect-row">
+        <section id="section-step-2" class="card surface-primary">
+          <div class="section-head">
+            <h2>۲) تنظیمات پروفایل</h2>
+            <span class="meta-pill">اطلاعات کاربر</span>
+          </div>
+          <p class="muted">اینجا می‌تونی نام اکانت و استیم‌آیدی رو تغییر بدی و مستقیم ذخیره کنی.</p>
+          <div class="profile-grid">
+            <label class="field">
+              <span>نام اکانت</span>
+              <input id="account-name-input" type="text" placeholder="مثال: gse orca" />
+            </label>
+            <label class="field">
+              <span>SteamID64</span>
+              <input id="steam-id-input" type="text" inputmode="numeric" placeholder="مثال: 7656119..." />
+            </label>
+            <button id="save-profile-btn" class="btn btn-primary" disabled>ذخیره پروفایل</button>
+            <p id="profile-status" class="status-badge neutral">تغییری ثبت نشده است.</p>
+          </div>
+        </section>
+
+        <section id="section-step-3" class="card surface-primary">
+          <div class="section-head">
+            <h2>۳) حالت اتصال</h2>
+            <span class="meta-pill">به‌زودی</span>
+          </div>
+          <p class="muted">می‌خوای میزبان باشی یا به بازی دوستت وصل بشی؟ (این بخش فعلاً نمایشی است)</p>
+          <div class="mode-grid">
+            <button id="host-btn" class="option-btn" type="button">من میزبان هستم</button>
+            <button id="join-btn" class="option-btn" type="button">می‌خوام جوین بشم</button>
+          </div>
+          <div class="row connect-row">
+            <button id="packetraft-connect-btn" class="btn btn-primary" type="button" disabled>اتصال با PacketRaft</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="card log-card surface-primary">
+        <div class="log-head">
+          <h2>Logs</h2>
+          <button id="clear-log-btn" class="btn btn-ghost">Clear Logs</button>
+        </div>
+        <div class="log-table-head" aria-hidden="true">
+          <span>Timestamp</span>
+          <span>Scope</span>
+          <span>Message</span>
+        </div>
+        <div id="log-panel" class="log-panel" aria-live="polite"></div>
+      </section>
+
+      <div id="guide-overlay" class="guide-overlay" hidden>
+        <section class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+          <header class="guide-head">
+            <h2 id="guide-title">راهنمای برنامه</h2>
+          </header>
+          <div id="guide-content" class="guide-content"></div>
+          <footer class="guide-foot">
+            <button id="guide-close-btn" class="btn btn-primary" type="button">متوجه شدم</button>
+          </footer>
+        </section>
+      </div>
+
+      <div id="packetraft-overlay" class="guide-overlay" hidden>
+        <section class="guide-modal packetraft-modal" role="dialog" aria-modal="true" aria-labelledby="packetraft-title">
+          <header class="guide-head">
+            <h2 id="packetraft-title">اتصال با PacketRaft</h2>
+          </header>
+
+          <div id="packetraft-stage-1" class="guide-content packetraft-stage">
+            <div class="packetraft-intro">
+              <img id="packetraft-intro-image" class="packetraft-image" alt="PacketRaft" />
+              <p id="packetraft-intro-text"></p>
+            </div>
+          </div>
+
+          <div id="packetraft-stage-2" class="guide-content packetraft-stage" hidden>
+            <h3 id="packetraft-stage2-title">مرحله دوم</h3>
+            <p id="packetraft-stage2-guide" class="packetraft-stage2-guide"></p>
+
+            <div id="packetraft-join-box" class="packetraft-input-box" hidden>
+              <label for="packetraft-join-ip-input">آیپی میزبان</label>
+              <input id="packetraft-join-ip-input" type="text" inputmode="decimal" placeholder="مثال: 192.168.1.10" />
+            </div>
+
+            <div id="packetraft-host-box" class="packetraft-input-box" hidden>
+              <label for="packetraft-host-ips-input">آیپی دوستانی که جوین می‌شن (هر خط یک آیپی)</label>
+              <textarea id="packetraft-host-ips-input" rows="6" placeholder="192.168.1.11&#10;192.168.1.12"></textarea>
+            </div>
+
+            <p id="packetraft-stage2-error" class="packetraft-error" hidden></p>
+            <div class="packetraft-save-row">
+              <button id="packetraft-save-btn" class="btn btn-primary" type="button">ذخیره</button>
+            </div>
+          </div>
+
+          <div id="packetraft-stage-3" class="guide-content packetraft-stage" hidden>
+            <h3>تمام ✅</h3>
+            <p>تنظیمات ذخیره شد و همه چیز آماده‌ست.</p>
+            <p>الان فقط بازی رو باز کن، داخل بازی <strong>SHIFT + TAB</strong> بزن و دوستات رو اینوایت کن.</p>
+            <p>⚠️ دقت کن که حتما باید پکت رفت باز بمونه و نبندیش. اما میتونی این برنامه رو ببندی :)</p>
+            <p>✨ اگه این برنامه برات کار کرد و راضی بودی، خوشحال میشم از بخش حمایت مالی بری و از سایت بازیتوری حمایت کنی چون هیچ کدوم اینا بدون اونا ممکن نبود 🌹</p>
+          </div>
+
+          <footer class="guide-foot">
+            <button id="packetraft-next-btn" class="btn btn-primary" type="button">متوجه شدم</button>
+          </footer>
+        </section>
+      </div>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

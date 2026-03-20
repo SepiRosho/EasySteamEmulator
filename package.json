@@ -1,0 +1,40 @@
+{
+  "name": "easysteamemulator",
+  "version": "0.1.0",
+  "description": "Easy Steam Emulator",
+  "main": "src/main.js",
+  "author": "Sepi Rosho",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.1"
+  },
+  "build": {
+    "appId": "com.sepirosho.easysteamemulator",
+    "productName": "EasySteamEmulator",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "Core-Files",
+        "to": "Core-Files"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
